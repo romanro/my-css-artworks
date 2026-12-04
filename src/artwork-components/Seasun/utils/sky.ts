@@ -58,6 +58,12 @@ export function getSkyColors({ sun, moon, daylight, twilight, moonIllumination }
     // Retain a hairline crescent at new moon as an artistic cue.
     const fraction = Math.max(0.015, moonIllumination.fraction);
     return {
+        '--sun-x': `${sun.x}%`,
+        '--sun-y': `${sun.y}%`,
+        '--sun-visible': sun.altitude >= -1 ? '1' : '0',
+        '--moon-x': `${moon.x}%`,
+        '--moon-y': `${moon.y}%`,
+        '--moon-visible': moon.altitude >= -1 ? '1' : '0',
         '--sky-top': color([5, 10, 29], [224, 242, 254], [96, 79, 133]),
         '--sky-horizon': color([22, 36, 66], [125, 211, 252], [255, 164, 115]),
         '--sea-horizon': color([17, 39, 62], [125, 211, 252], [184, 125, 137]),

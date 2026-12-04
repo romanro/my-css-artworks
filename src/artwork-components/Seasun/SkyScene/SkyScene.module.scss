@@ -113,12 +113,18 @@
     }
 
     .sun {
+        left: var(--sun-x, 50%);
+        top: var(--sun-y, 120%);
+        opacity: var(--sun-visible, 0);
         background: radial-gradient(circle, #f59e0b 20%, #fde68a 100%);
         box-shadow: 0 0 80px 20px #fcd34d66;
         animation: sun-shadow ease-in-out 6s infinite;
     }
 
     .moon {
+        left: var(--moon-x, 50%);
+        top: var(--moon-y, 120%);
+        opacity: var(--moon-visible, 0);
         width: clamp(32px, 11vh, 105px);
         background: #25344d;
         box-shadow: 0 0 45px 10px #c7ddff33;

@@ -19,7 +19,7 @@ export const GalleryItem: FC<GalleryItemProps> = ({ artwork }) => {
                     alt={artwork.description ?? 'Artwork preview'}
                     fill
                     loading='lazy'
-                    style={{ objectFit: 'fill', objectPosition: 'center' }}
+                    className={styles.preview}
                 />
                 <div className={cnames([styles.Description, 'bg-white/90 dark:bg-black/90'])}>
                     <h3>{artwork.name}</h3>

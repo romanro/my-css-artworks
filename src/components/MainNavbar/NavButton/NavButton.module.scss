@@ -1,0 +1,101 @@
+.link {
+    --button-ink: #16425c;
+    --button-surface: rgba(240, 249, 255, 0.8);
+    --button-border: rgba(255, 255, 255, 0.8);
+    --button-accent: #a64c0d;
+    --button-active: rgba(255, 221, 167, 0.92);
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    width: clamp(4.25rem, 17vw, 6.5rem);
+    aspect-ratio: 1;
+    border: 1px solid var(--button-border);
+    border-radius: 50%;
+    overflow: hidden;
+    color: var(--button-ink);
+    background: var(--button-surface);
+    box-shadow: 0 5px 18px rgba(4, 25, 47, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    text-decoration: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, color 0.25s, background-color 0.25s;
+
+    &::before {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset: -70%;
+        background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.5) 50%, transparent 60%);
+        transform: translateX(-65%) rotate(-15deg);
+        transition: transform 0.5s ease;
+        pointer-events: none;
+    }
+
+    &:focus-visible {
+        outline: 3px solid var(--button-accent);
+        outline-offset: 5px;
+    }
+
+    &:active {
+        transform: scale(0.96);
+    }
+}
+
+.symbol {
+    display: flex;
+    font-size: clamp(1.75rem, 5vw, 2.6rem);
+    line-height: 1;
+}
+
+.label {
+    max-width: 90%;
+    font-size: clamp(0.7rem, 1.8vw, 0.85rem);
+    line-height: 1.1;
+    text-align: center;
+}
+
+.active {
+    color: var(--button-accent);
+    border-color: var(--button-accent);
+    background: var(--button-active);
+    box-shadow: 0 5px 22px rgba(219, 146, 52, 0.22), inset 0 0 0 3px rgba(255, 211, 142, 0.18);
+}
+
+:global(body:has([data-sky-tone='dark'])) .link {
+    --button-ink: #dceffd;
+    --button-surface: rgba(17, 39, 65, 0.85);
+    --button-border: rgba(167, 210, 240, 0.3);
+    --button-accent: #ffd193;
+    --button-active: rgba(77, 57, 37, 0.9);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .link:hover {
+        color: var(--button-accent);
+        transform: translateY(-5px) scale(1.04);
+        box-shadow: 0 12px 26px rgba(4, 25, 47, 0.22), 0 0 22px rgba(125, 211, 252, 0.35);
+
+        &::before {
+            transform: translateX(65%) rotate(-15deg);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .link,
+    .link::before {
+        transition: none;
+    }
+
+    .link:hover,
+    .link:active {
+        transform: none;
+    }
+}

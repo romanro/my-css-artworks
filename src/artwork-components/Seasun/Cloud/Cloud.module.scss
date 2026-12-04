@@ -1,3 +1,5 @@
+@use 'sass:math';
+
 @keyframes moveCloud {
     from {
         transform: translateX(-400px);
@@ -8,11 +10,45 @@
 }
 
 .animateCloud {
-    animation: moveCloud linear infinite;
+    position: absolute;
+    display: flex;
+    left: calc(-1 * var(--cloud-size));
+    animation: moveCloud var(--cloud-duration) linear infinite;
+
+    @for $variant from 0 through 15 {
+        &[data-variant='#{$variant}'] {
+            --cloud-size: #{80 + ($variant * 73) % 320}px;
+            --cloud-duration: #{30 + ($variant * 13) % 40}s;
+            top: #{1 + ($variant * 17) % 49}vh;
+            opacity: #{math.div(20 + ($variant * 31) % 81, 100)};
+        }
+    }
+
+    @for $progress from 0 through 23 {
+        &[data-progress='#{$progress}'] {
+            animation-delay: calc(var(--cloud-duration) * #{math.div(-$progress, 24)});
+        }
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .animateCloud {
         animation: none;
+    }
+}
+
+.part {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    filter: blur(10px);
+
+    @for $part from 0 through 23 {
+        &[data-part='#{$part}'] {
+            width: #{40 + ($part * 23) % 80}px;
+            height: #{30 + ($part * 17) % 50}px;
+            left: #{-70 + ($part * 37) % 140}px;
+            top: #{-20 + ($part * 13) % 40}px;
+        }
     }
 }

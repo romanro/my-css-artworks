@@ -1,3 +1,5 @@
+import { StructuredData } from '@/components/StructuredData/StructuredData';
+import { createSiteGraph } from '@/utils/structured-data.utils';
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import './globals.scss';
@@ -34,14 +36,8 @@ export default function RootLayout({
 }>) {
     return (
         <html lang='en' className='h-screen'>
-            <head>
-                <link rel='manifest' href='/manifest.json' />
-                <meta
-                    name='viewport'
-                    content='width=device-width, 
-                   initial-scale=1.0'></meta>
-            </head>
             <body className={`${didactGothic.variable} ${icons.variable} ${smooch.variable} h-screen`}>
+                <StructuredData data={createSiteGraph()} />
                 <MainNavbar />
                 <main className='h-screen'>{children}</main>
                 <div className='absolute top-0 left-0 w-full h-full -z-10'>

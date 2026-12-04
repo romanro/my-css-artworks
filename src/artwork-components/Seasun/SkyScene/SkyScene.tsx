@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { cnames } from '@/utils/cnames';
 import { requestCoordinates } from '../utils/location';
-import { getSkyColors, getSkyState, type Coordinates, type SkyState } from '../utils/sky';
+import { getSkyColors, getSkyState, type Coordinates } from '../utils/sky';
 import { SkyDemo } from '../SkyDemo/SkyDemo';
 import styles from './SkyScene.module.scss';
+import { useCssVariables } from '@/hooks/useCssVariables';
 
 let locationRequest: Promise<Coordinates | undefined> | undefined;
 
@@ -69,6 +70,8 @@ export function SkyScene({ children }: { children: ReactNode }) {
     const selectedDate = demoDate ?? now;
     const sky = selectedDate ? getSkyState(selectedDate, demoDate ? undefined : coordinates) : null;
 
+    const skyVariablesClass = useCssVariables(sky ? getSkyColors(sky) : null);
+
     const exitDemo = () => {
         setDemoDate(null);
         setNow(new Date());
@@ -78,19 +81,13 @@ export function SkyScene({ children }: { children: ReactNode }) {
         locate().then(setCoordinates);
     };
 
-    const bodyStyle = (body: SkyState['sun'] | undefined): CSSProperties => ({
-        left: `${body?.x ?? 50}%`,
-        top: `${body?.y ?? 120}%`,
-        opacity: body && body.altitude >= -1 ? 1 : 0,
-    });
-
     return (
         <>
-            <div className={cnames([styles.container, demoDate ? styles.demo : ''])} style={sky ? getSkyColors(sky) as CSSProperties : undefined} aria-hidden='true'>
+            <div className={cnames([styles.container, skyVariablesClass, demoDate ? styles.demo : ''])} data-sky-tone={sky && sky.daylight < 0.6 ? 'dark' : 'light'} aria-hidden='true'>
                 <div className={styles.sky}>
                     <div className={styles.stars} />
-                    <div className={styles.sun} style={bodyStyle(sky?.sun)} />
-                    <div className={styles.moon} style={bodyStyle(sky?.moon)}>
+                    <div className={styles.sun} />
+                    <div className={styles.moon}>
                         <div className={styles.moonFace}>
                             <div className={styles.moonHalf} />
                             <div className={styles.moonTerminator} />

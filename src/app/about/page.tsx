@@ -1,30 +1,25 @@
-import { ABOUT_ME_DESC, ROOT_METADATA } from '@/consts/rootMetadata.consts';
+import { StructuredData } from '@/components/StructuredData/StructuredData';
+import { createProfileGraph } from '@/utils/structured-data.utils';
+import { ABOUT_ME_DESC } from '@/consts/rootMetadata.consts';
 import { cnames } from '@/utils/cnames';
-import { Metadata } from 'next';
+import styles from './About.module.scss';
+import { createPageMetadata } from '@/utils/metadata.utils';
 
-export async function generateMetadata(): Promise<Metadata> {
-    const title = `About Me: ${ROOT_METADATA.title}`;
-    const keywords = ['About Author', 'About Roman Rozanov', 'About Creator', ...(ROOT_METADATA.keywords as string[])];
-    return {
-        ...ROOT_METADATA,
-        title,
-        keywords,
-        description: ABOUT_ME_DESC,
-    };
-}
+export const metadata = createPageMetadata({ title: 'About Roman Rozanov', description: ABOUT_ME_DESC, path: '/about' });
 
 export default function AboutPage() {
     return (
-        <div className={cnames(['relative flex justify-center items-center h-screen w-screen'])}>
-            <div className='flex justify-center w-full max-h-[100%] overflow-y-auto '>
+        <div className={styles.page}>
+            <StructuredData data={createProfileGraph()} />
+            <div className={styles.content}>
                 <article
                     className={cnames([
                         'info-article',
-                        'flex text-blue-900 flex-col gap-4 p-4 pt-[100px] md:p-12 md:pt-[200px]  max-w-screen-xl mx-auto bg-white/20 dark:bg-black/20 h-[100%]',
+                        styles.article,
                     ])}>
-                    <h1 className='text-orange-600'>Hi, I’m Roman Rozanov</h1>
+                    <h1 className={styles.accent}>Hi, I’m Roman Rozanov</h1>
                     <h2>
-                        Welcome to <span className='text-orange-600'>Antifreez CSS Art</span>, my creative corner where
+                        Welcome to <span className={styles.accent}>Antifreez CSS Art</span>, my creative corner where
                         code meets art.
                     </h2>
                     <p>

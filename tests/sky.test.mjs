@@ -98,3 +98,13 @@ test('full moon casts a brighter sea reflection than a new moon', async () => {
     const fresh = getSkyColors(getSkyState(new Date(2026, 5, 15, 0)));
     assert.ok(Number(full['--moon-reflection-opacity']) > Number(fresh['--moon-reflection-opacity']) * 10);
 });
+
+
+test('sky stylesheet variables carry body positions and horizon visibility', async () => {
+    const { getSkyColors } = await import('../src/artwork-components/Seasun/utils/sky.ts');
+    const colors = getSkyColors(getSkyState(new Date(2026, 5, 1, 12)));
+    assert.equal(colors['--sun-x'], '50%');
+    assert.equal(colors['--sun-visible'], '1');
+    assert.equal(colors['--moon-visible'], '0');
+    assert.equal(colors['--moon-x'], colors['--moon-reflection-x']);
+});

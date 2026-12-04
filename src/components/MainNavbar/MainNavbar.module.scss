@@ -1,29 +1,19 @@
 .nav {
-    display: flex;
-    flex-direction: row;
-    list-style: none;
     position: fixed;
+    inset: 0 0 auto;
     z-index: 1000;
-
-    .menu {
-        overflow: hidden;
-        &.opened {
-            height: auto;
-            max-height: 500px;
-        }
-
-        &.closed {
-            height: 20px;
-            max-height: 0;
-        }
-    }
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+    pointer-events: none;
 }
 
-.navbutton {
-    padding: 0.5rem;
-    .link {
-        span {
-            display: inline-flex;
-        }
-    }
+.menu {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.5rem, 2vw, 1.25rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    pointer-events: auto;
 }
