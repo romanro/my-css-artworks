@@ -1,14 +1,11 @@
 import React, { FC } from 'react';
-import styles from './Seasun.module.scss';
-import { CloudAnimation } from './Clouds/Clouds';
+import { CloudAnimation } from './CloudAnimation/CloudAnimation';
+import { SkyScene } from './SkyScene/SkyScene';
 
 export const Seasun: FC = () => {
     return (
-        <div className={`${styles.container}`}>
-            <section className={`${styles.sky}`}></section>
-            <div className={`${styles.sun}`}></div>
-            <section className={`${styles.sea}`}></section>
+        <SkyScene>
             <CloudAnimation />
-        </div>
+        </SkyScene>
     );
 };

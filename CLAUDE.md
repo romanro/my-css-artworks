@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-A personal gallery of pure HTML/CSS artworks (no images or JS for the art itself), built with Next.js 15 App Router + React 19 RC, deployed to Vercel (my-css-artworks.vercel.app) with automatic deploys from git.
+A personal gallery of pure HTML/CSS artworks (no images or JS for the art itself), built with Next.js 16 App Router + React 19, deployed to Vercel (my-css-artworks.vercel.app) with automatic deploys from git.
 
 ## Commands
 
@@ -12,7 +12,7 @@ Package manager is **yarn** (`yarn.lock` is committed; there is no `package-lock
 
 - `yarn dev` — dev server at http://localhost:3000
 - `yarn build` — production build (also type-checks)
-- `yarn lint` — `next lint` (extends `next/core-web-vitals`, `next/typescript`)
+- `yarn lint` — ESLint CLI with Next.js core web vitals and TypeScript flat configs. Run separately from the production build.
 
 There is no test suite.
 

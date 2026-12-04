@@ -1,21 +1,22 @@
 import { ArtworkDescription } from '@/components/ArtworkDescription/ArtworkDescription';
 import { ArtworkViewer } from '@/components/ArtworkViewer/ArtworkViewer';
-import { ArtworkId } from '@/models/artworks.models';
+import { notFound } from 'next/navigation';
 import { getArtworkById } from '@/utils/artwork.utils';
 import { FC } from 'react';
 
 type ArtworkDetailPageProps = {
-    params: Promise<{ id: ArtworkId }>;
+    params: Promise<{ id: string }>;
 };
 
 const ArtworkDetailPage: FC<ArtworkDetailPageProps> = async ({ params }) => {
     const { id } = await params;
 
     const artwork = getArtworkById(id);
+    if (!artwork) notFound();
 
     return (
         <section>
-            <ArtworkViewer artworkId={id} />
+            <ArtworkViewer artworkId={artwork.id} />
             <ArtworkDescription artwork={artwork} />
         </section>
     );
