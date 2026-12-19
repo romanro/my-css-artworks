@@ -4,9 +4,11 @@ export const metadata = createPageMetadata({ title: 'Contact', description: 'Con
 
 export default function ContactPage() {
     return (
-        <div>
-            <h1>Contact Page</h1>
-            <p>This page will show Contact me form.</p>
+        <div className='flex min-h-dvh items-center justify-center px-4 pb-12 pt-28 text-center'>
+            <div className='rounded-2xl bg-sky-50/90 px-10 py-6 text-sky-950'>
+                <h1 className='font-[family-name:var(--font-smooch)] text-5xl text-amber-800'>Contact me</h1>
+                <p className='mt-2 text-xl'>Coming soon</p>
+            </div>
         </div>
     );
 }
