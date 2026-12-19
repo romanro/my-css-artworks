@@ -13,4 +13,4 @@ export const ROOT_METADATA: Metadata = {
 };
 
 export const ABOUT_ME_DESC = 'Meet Roman Rozanov, the front-end developer behind Antifreez CSS Art, and explore his approach to CSS illustrations and animations.';
-export const ARTWORKS_DESK = 'Browse pure CSS artwork by Roman Rozanov. Explore the Crossbones and Sunset illustrations, created with HTML and CSS.';
+export const ARTWORKS_DESK = 'Explore Roman Rozanov’s gallery of illustrations drawn entirely with HTML and CSS.';

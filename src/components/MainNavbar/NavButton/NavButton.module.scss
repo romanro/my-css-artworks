@@ -12,7 +12,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.3rem;
-    width: clamp(4.25rem, 17vw, 6.5rem);
+    width: clamp(3.75rem, 19vw, 5rem);
     aspect-ratio: 1;
     border: 1px solid var(--button-border);
     border-radius: 50%;
@@ -50,13 +50,13 @@
 
 .symbol {
     display: flex;
-    font-size: clamp(1.75rem, 5vw, 2.6rem);
+    font-size: clamp(1.35rem, 4vw, 1.875rem);
     line-height: 1;
 }
 
 .label {
     max-width: 90%;
-    font-size: clamp(0.7rem, 1.8vw, 0.85rem);
+    font-size: clamp(0.7rem, 1.8vw, 0.8rem);
     line-height: 1.1;
     text-align: center;
 }
@@ -97,5 +97,40 @@
     .link:hover,
     .link:active {
         transform: none;
+    }
+}
+
+:global(nav[data-compact='true']) .link {
+    background-color: rgb(from var(--button-surface) r g b / 1);
+
+    &.active {
+        background-color: rgb(from var(--button-active) r g b / 1);
+    }
+
+    flex-direction: row;
+    width: auto;
+    height: 44px;
+    padding-inline: 0.875rem;
+    aspect-ratio: auto;
+    border-radius: 2rem;
+
+    .symbol {
+        font-size: 1.125rem;
+    }
+
+    .label {
+        max-width: none;
+    }
+
+    @media (max-width: 30rem) {
+        flex-direction: column;
+        gap: 0.125rem;
+        width: 23vw;
+        padding-inline: 0.125rem;
+        border-radius: 0.875rem;
+
+        .symbol {
+            font-size: 1rem;
+        }
     }
 }

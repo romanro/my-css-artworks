@@ -7,7 +7,7 @@
     .logo {
         font-family: var(--font-smooch);
         display: block;
-        font-size: clamp(3rem, 18vw, 6rem);
+        font-size: clamp(3rem, 16vw, 6rem);
         transform: rotate(-7deg);
         // Gradient Text Styles
         background: linear-gradient(5deg, var(--color-amber-600), var(--color-amber-300));
@@ -22,7 +22,7 @@
     }
     .moto {
         display: block;
-        font-size: 1.9rem;
+        font-size: clamp(1.35rem, 5.8vw, 1.9rem);
         color: var(--color-sky-100);
         background: linear-gradient(15deg, var(--color-sky-700), var(--color-sky-500));
         padding: 0.1rem 1rem;
@@ -37,6 +37,20 @@
         }
         .moto {
             font-size: 1.6rem;
+        }
+    }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+    .logoWrapper {
+        .logo {
+            font-size: min(8vw, 18dvh);
+            margin-top: 0;
+        }
+
+        .moto {
+            font-size: min(3vw, 1.4rem);
+            margin-top: -0.4rem;
         }
     }
 }

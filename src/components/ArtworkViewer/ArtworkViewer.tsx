@@ -1,21 +1,15 @@
-import React, { FC, ReactNode } from 'react';
-import { Crossbones } from '@/artwork-components/Crossbones/Crossbones';
-import { Sunset } from '@/artwork-components/Sunset/Sunset';
-import { ArtworkId } from '@/models/artworks.models';
+'use client';
 
-type ArtworkViewerProps = {
-    artworkId?: ArtworkId;
+import { crossbonesStory } from '@/artwork-components/Crossbones/CrossbonesStory';
+import { sunsetStory } from '@/artwork-components/Sunset/SunsetStory';
+import { ArtworkStory, type Story } from '@/components/ArtworkStory/ArtworkStory';
+import type { Artwork, ArtworkId } from '@/models/artworks.models';
+
+const stories: Record<ArtworkId, Story> = {
+    crossbones: crossbonesStory,
+    sunset: sunsetStory,
 };
 
-const ArtworkIdComponentMap: Record<ArtworkId, ReactNode> = {
-    crossbones: <Crossbones />,
-    sunset: <Sunset />,
-} as const;
-
-const getArtworkComponent = (id?: ArtworkId): ReactNode => {
-    return id ? ArtworkIdComponentMap[id] ?? null : null;
-};
-
-export const ArtworkViewer: FC<ArtworkViewerProps> = ({ artworkId }) => {
-    return <div>{getArtworkComponent(artworkId)}</div>;
-};
+export function ArtworkViewer({ artwork }: { artwork: Artwork }) {
+    return <ArtworkStory key={artwork.id} name={artwork.name} story={stories[artwork.id]} />;
+}

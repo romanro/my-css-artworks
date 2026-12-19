@@ -1,33 +1,60 @@
-.ListItem {
-    position: relative;
-    aspect-ratio: 1 / 1;
+.card {
+    display: block;
     overflow: hidden;
+    border-radius: 1.25rem;
+    color: #173454;
+    background: #f0f9ff;
+    box-shadow: 0 12px 32px rgb(4 25 47 / 22%);
 
-    &:hover {
-        .Description {
-            opacity: 1;
-        }
+    &:focus-visible {
+        outline: 3px solid #ffbd68;
+        outline-offset: 4px;
+        box-shadow: 0 0 0 8px #102942;
+    }
+}
+
+.frame {
+    display: block;
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: black;
+}
+
+.preview {
+    object-fit: contain;
+}
+
+.caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1.25rem;
+    font-size: 1.35rem;
+}
+
+:global(body:has([data-sky-tone='dark'])) .card {
+    background: #112741;
+    color: #f0f9ff;
+    border: 1px solid rgb(191 219 254 / 25%);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .card,
+    .preview {
+        transition: transform 0.25s ease;
     }
 
-    .Description {
-        opacity: 0;
-        position: absolute;
-        transition: opacity 0.3s ease-in-out;
-        width: 100%;
-        height: 100%;
-        padding: 1rem;
+    .card:hover {
+        transform: translateY(-4px);
 
-        h3 {
-            font-size: 1.2rem;
-        }
-
-        p {
-            font-size: 0.95rem;
+        .preview {
+            transform: scale(1.025);
         }
     }
 }
 
-.preview {
-    object-fit: fill;
-    object-position: center;
+.frame[data-artwork='crossbones'] .preview {
+    scale: 1.9;
+    transform-origin: 50% 24%;
 }

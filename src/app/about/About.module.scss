@@ -21,11 +21,16 @@
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 1rem;
     line-height: 1.75;
-    transition: color 0.4s, background-color 0.4s;
+
+    a {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
 
     h1,
     h2 {
         line-height: 1.25;
+        text-wrap: balance;
     }
 }
 
@@ -42,11 +47,5 @@
 
     .accent {
         color: #ffc17a;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .article {
-        transition: none;
     }
 }

@@ -38,3 +38,11 @@ test('artwork schema describes its real canonical page and preview', () => {
     assert.equal(data.image, 'https://my-css-artworks.vercel.app/previews/sunset.png');
     assert.equal('image' in createArtworkGraph({ id: 'crossbones', name: 'Crossbones' }), false);
 });
+
+test('Sunset remains addressable while hidden from the gallery', async () => {
+    const { SupportedArtworks, GalleryArtworks } = await import('../src/consts/artworks.consts.ts');
+    assert.ok(SupportedArtworks.some(item => item.id === 'sunset'));
+    const list = createGalleryGraph(GalleryArtworks).mainEntity.itemListElement;
+    assert.ok(list.some(item => item.name === 'Crossbones'));
+    assert.ok(!list.some(item => item.name === 'Sunset'));
+});

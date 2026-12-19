@@ -2,7 +2,6 @@ import { StructuredData } from '@/components/StructuredData/StructuredData';
 import { createArtworkGraph } from '@/utils/structured-data.utils';
 import type { Metadata } from 'next';
 import { createPageMetadata } from '@/utils/metadata.utils';
-import { ArtworkDescription } from '@/components/ArtworkDescription/ArtworkDescription';
 import { ArtworkViewer } from '@/components/ArtworkViewer/ArtworkViewer';
 import { notFound } from 'next/navigation';
 import { getArtworkById } from '@/utils/artwork.utils';
@@ -34,8 +33,7 @@ const ArtworkDetailPage: FC<ArtworkDetailPageProps> = async ({ params }) => {
     return (
         <section>
             <StructuredData data={createArtworkGraph(artwork)} />
-            <ArtworkViewer artworkId={artwork.id} />
-            <ArtworkDescription artwork={artwork} />
+            <ArtworkViewer artwork={artwork} />
         </section>
     );
 };

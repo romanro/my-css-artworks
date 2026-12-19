@@ -1,9 +1,18 @@
 .ArtworksList {
     display: grid;
-    gap: 0;
-    grid-template-columns: repeat(auto-fit, minmax(230px, max-content));
-    place-content: center;
+    gap: 2rem;
+    max-width: 20rem;
+    margin-inline: auto;
     list-style: none;
-    padding: 0;
-    margin: 0;
+
+    @media (min-width: 768px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 42rem;
+
+        > :only-child {
+            grid-column: 1 / -1;
+            width: calc(50% - 1rem);
+            justify-self: center;
+        }
+    }
 }

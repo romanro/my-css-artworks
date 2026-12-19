@@ -3,8 +3,6 @@ import React, { FC } from 'react';
 import styles from './GalleryItem.module.scss';
 import Image from 'next/image';
 import Link from 'next/link';
-import { cnames } from '@/utils/cnames';
-import { Icon } from '@/components/Icon/Icon';
 
 type GalleryItemProps = {
     artwork: Artwork;
@@ -12,20 +10,23 @@ type GalleryItemProps = {
 
 export const GalleryItem: FC<GalleryItemProps> = ({ artwork }) => {
     return (
-        <li className={styles.ListItem}>
-            <Link href={`artworks/${artwork.id}`}>
-                <Image
-                    src={artwork.thumbnail ? `/previews/${artwork.thumbnail}` : ''}
-                    alt={artwork.description ?? 'Artwork preview'}
-                    fill
-                    loading='lazy'
-                    className={styles.preview}
-                />
-                <div className={cnames([styles.Description, 'bg-white/90 dark:bg-black/90'])}>
-                    <h3>{artwork.name}</h3>
-                    <p>{artwork.description}</p>
-                    <Icon name='image_search' className='text-4xl absolute right-2 bottom-2 text-orange-500' />
-                </div>
+        <li>
+            <Link href={`/artworks/${artwork.id}`} className={styles.card}>
+                <span className={styles.frame} data-artwork={artwork.id}>
+                    {artwork.thumbnail && (
+                        <Image
+                            src={`/previews/${artwork.thumbnail}`}
+                            alt=''
+                            fill
+                            sizes='(min-width: 768px) 20rem, 100vw'
+                            className={styles.preview}
+                        />
+                    )}
+                </span>
+                <span className={styles.caption}>
+                    {artwork.name}
+                    <span aria-hidden='true'>↗</span>
+                </span>
             </Link>
         </li>
     );
