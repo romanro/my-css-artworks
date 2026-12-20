@@ -5,4 +5,6 @@ export type Artwork = {
     name: string;
     thumbnail?: string;
     description?: string;
+    seoTitle?: string;
+    draft?: boolean;
 };

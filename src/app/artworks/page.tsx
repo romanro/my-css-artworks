@@ -2,11 +2,11 @@ import { StructuredData } from '@/components/StructuredData/StructuredData';
 import { createGalleryGraph } from '@/utils/structured-data.utils';
 import { ArtworksGallery } from '@/components/ArtworksGallery/ArtworksGallery';
 import { GalleryArtworks } from '@/consts/artworks.consts';
-import { ARTWORKS_DESK } from '@/consts/rootMetadata.consts';
+import { ARTWORKS_DESC } from '@/consts/rootMetadata.consts';
 import styles from './Artworks.module.scss';
 import { createPageMetadata } from '@/utils/metadata.utils';
 
-export const metadata = createPageMetadata({ title: 'CSS Art Gallery', description: ARTWORKS_DESK, path: '/artworks' });
+export const metadata = createPageMetadata({ title: 'CSS Art Gallery', description: ARTWORKS_DESC, path: '/artworks' });
 
 export default function ArtworksPage() {
     return (

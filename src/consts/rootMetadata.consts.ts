@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
-import { AUTHOR_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN } from './site.consts';
-import { createPageMetadata } from '@/utils/metadata.utils';
+import { AUTHOR_NAME, SITE_NAME, SITE_ORIGIN } from './site.consts';
 
 export const ROOT_METADATA: Metadata = {
-    ...createPageMetadata({ title: 'Antifreez CSS Art — Pure CSS Illustrations & Animations', description: SITE_DESCRIPTION, path: '/' }),
     metadataBase: new URL(SITE_ORIGIN),
     title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
     authors: [{ name: AUTHOR_NAME, url: `${SITE_ORIGIN}/about` }],
@@ -12,5 +10,5 @@ export const ROOT_METADATA: Metadata = {
     manifest: '/manifest.webmanifest',
 };
 
-export const ABOUT_ME_DESC = 'Meet Roman Rozanov, the front-end developer behind Antifreez CSS Art, and explore his approach to CSS illustrations and animations.';
-export const ARTWORKS_DESK = 'Explore Roman Rozanov’s gallery of illustrations drawn entirely with HTML and CSS.';
+export const ABOUT_ME_DESC = 'Meet Roman Rozanov, the front-end developer behind Antifreez CSS Art. See how he turns HTML lists into a skull’s grin, complete with a gold tooth.';
+export const ARTWORKS_DESC = 'Browse Roman Rozanov’s CSS art gallery. Open an illustration to see it full screen or replay how it took shape, step by step.';

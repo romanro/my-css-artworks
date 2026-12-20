@@ -16,7 +16,8 @@ export async function generateMetadata({ params }: ArtworkDetailPageProps): Prom
     const artwork = getArtworkById(id);
     if (!artwork) notFound();
     return createPageMetadata({
-        title: `${artwork.name} — Pure CSS Art`,
+        title: artwork.seoTitle ?? artwork.name,
+        noIndex: artwork.draft,
         description: artwork.description ?? `${artwork.name}, an HTML and CSS illustration by Roman Rozanov.`,
         path: `/artworks/${artwork.id}`,
         imagePath: `/artworks/${artwork.id}/opengraph-image`,

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import '../tests/source-loader.mjs';
-const { SupportedArtworks } = await import('../src/consts/artworks.consts.ts');
+const { SupportedArtworks, GalleryArtworks } = await import('../src/consts/artworks.consts.ts');
 
 const base = process.argv[2] ?? 'http://localhost:3100';
 const origin = 'https://my-css-artworks.vercel.app';
@@ -26,7 +26,9 @@ async function png(path, width, height, saveName) {
     }
 }
 const paths = ['/', '/about', '/artworks', ...SupportedArtworks.map(a => `/artworks/${a.id}`)];
+const indexablePaths = ['/', '/about', '/artworks', ...GalleryArtworks.map(a => `/artworks/${a.id}`)];
 const titles = new Set();
+const descriptions = new Set();
 for (const path of [...paths, '/contact', '/?skyDemo=1', '/artworks/sunset?skyDemo=1']) {
     const html = await (await request(path)).text();
     const metas = [...html.matchAll(/<meta\b[^>]*>/g)].map(([tag]) => attributes(tag));
@@ -36,6 +38,10 @@ for (const path of [...paths, '/contact', '/?skyDemo=1', '/artworks/sunset?skyDe
     assert.ok(title.length > 0, `${path}: title`);
     if (!path.includes('?')) { assert.ok(!titles.has(title), `${path}: unique title`); titles.add(title); }
     assert.ok(meta('description')?.length > 20, `${path}: description`);
+    if (!path.includes('?')) {
+        assert.ok(!descriptions.has(meta('description')), `${path}: unique description`);
+        descriptions.add(meta('description'));
+    }
     assert.equal(meta('og:title'), title, `${path}: social title`);
     assert.equal(meta('twitter:title'), title, `${path}: Twitter title`);
     assert.equal(meta('og:description'), meta('description'));
@@ -49,7 +55,7 @@ for (const path of [...paths, '/contact', '/?skyDemo=1', '/artworks/sunset?skyDe
     assert.equal(meta('twitter:image'), meta('og:image'));
     assert.ok(meta('og:image:alt'));
     const robots = metas.filter(item => item.name === 'robots').map(item => item.content).join(',');
-    assert.match(robots, clean === '/contact' || !production ? /noindex/ : /(?:^|,)\s*index/);
+    assert.match(robots, !indexablePaths.includes(clean) || !production ? /noindex/ : /(?:^|,)\s*index/);
     const schemas = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(([, json]) => JSON.parse(json));
     assert.ok(schemas.some(data => data['@graph']?.some(node => node['@type'] === 'WebSite')));
     const expectedType = clean === '/about' ? 'ProfilePage' : clean === '/artworks' ? 'CollectionPage' : clean.startsWith('/artworks/') ? 'VisualArtwork' : null;
@@ -59,7 +65,7 @@ for (const path of [...paths, '/contact', '/?skyDemo=1', '/artworks/sunset?skyDe
 await request('/artworks/unknown', 404);
 await request('/artworks/unknown/opengraph-image', 404);
 const sitemap = await (await request('/sitemap.xml')).text();
-assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url).sort(), paths.map(path => origin + path).sort());
+assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url).sort(), indexablePaths.map(path => origin + path).sort());
 assert.ok(!sitemap.includes('<lastmod>'));
 const robots = await (await request('/robots.txt')).text();
 assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`));
