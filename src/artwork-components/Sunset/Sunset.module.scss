@@ -1,8 +1,77 @@
 @use './variables' as *;
 
-.sunset_background {
+.scene {
     position: relative;
-    width: 100%;
+    width: 500px;
     height: 500px;
-    background-color: $sky-blue;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% $horizon, #ffed99 0%, transparent 49%),
+        linear-gradient(#343572, #985791 24%, #f87a77 43%, $gold 59%);
+}
+
+.sun {
+    position: absolute;
+    top: 154px;
+    left: 170px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: linear-gradient(#fffce1, #fff19b);
+    box-shadow: 0 0 35px #ffdc75, 0 0 100px 32px #ff9b4877;
+}
+
+.clouds {
+    position: absolute;
+    top: 118px;
+    left: -40px;
+    width: 220px;
+    height: 6px;
+    border-radius: 100%;
+    background: #ff9d9377;
+    box-shadow:
+        39px 6px 0 -2px #ffb196aa, 96px 24px 0 -2px #ffad96aa,
+        375px 54px 0 2px #ff9d81cc, 336px 59px 0 -2px #ffce95,
+        305px 81px 0 -2px #ffac70aa, 30px 100px 0 1px #ff9e71cc,
+        93px 104px 0 -2px #ffca82;
+}
+
+.sea {
+    position: absolute;
+    inset: $horizon 0 0;
+    background:
+        repeating-linear-gradient(178deg, transparent 0 7px, #46296826 8px, transparent 10px 15px),
+        radial-gradient(ellipse 38% 116% at top, #ffba64, transparent 80%),
+        linear-gradient(#fa746a, #97467c 38%, #272457 92%, #141c43);
+
+    span {
+        position: absolute;
+        translate: -50% 0;
+        border-radius: 50%;
+        background: linear-gradient(90deg, transparent, #fff9b5 25% 75%, transparent);
+        box-shadow: 0 0 6px #ffac52aa;
+
+        &:nth-child(3n) {
+            background: $gold;
+            opacity: 0.65;
+        }
+    }
+}
+
+.cape {
+    position: absolute;
+    inset: 0;
+
+    &::before, &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(#854274 45%, #bd5873 60%);
+        clip-path: polygon(0 46%, 9% 49%, 13% 48%, 21% 53%, 25% 53.5%, 29% 56%, 40% 58.4%, 0 58.4%);
+    }
+
+    &::after {
+        background: linear-gradient(#48265c 44%, #743563 60%);
+        clip-path: polygon(100% 44%, 94% 46%, 88% 52%, 83% 52.5%, 79% 55%, 72% 56%, 66% 58.4%, 100% 58.4%);
+    }
 }
